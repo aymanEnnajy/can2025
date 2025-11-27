@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAN 2025 – Stadium Explorer</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="../prj3/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏟️</text></svg>">
+</head>
+<body>
+  <header>
+    <h1>🏟️ CAN 2025 – Explorez les stades du Maroc</h1>
+    <p>Carte interactive • Météo en direct • Fiches détaillées</p>
+  </header>
+
+  <main>
+    <div id="map"></div>
+
+    <section id="stadium-details" class="hidden">
+      <button id="close-details">&times;</button>
+      <h2 id="detail-nom"></h2>
+      <p><strong>Ville :</strong> <span id="detail-ville"></span></p>
+      <p><strong>Capacité :</strong> <span id="detail-capacite"></span> places</p>
+      <img id="detail-image" alt="Stade" />
+      <div id="weather-stade"></div>
+      <a id="visit-link" href="#" target="_blank" class="btn">Visite virtuelle</a>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="../prj3/script.js"></script>
+</body>
+</html>

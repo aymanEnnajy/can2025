@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz CAN 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #006233 0%, #C1272D 50%, #F1B434 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #006233, #C1272D, #F1B434);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .progress-section {
+            margin-bottom: 30px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .question-number {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .score {
+            color: #006233;
+            font-size: 1.1rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #006233, #C1272D);
+            transition: width 0.5s ease;
+        }
+
+        .question-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .question-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option-btn {
+            width: 100%;
+            padding: 20px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-align: left;
+            border: 3px solid #006233;
+            background: white;
+            color: #333;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: #f0f9f4;
+            transform: scale(1.02);
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+        }
+
+        .option-btn.correct {
+            background: #4CAF50;
+            color: white;
+            border-color: #2e7d32;
+        }
+
+        .option-btn.wrong {
+            background: #f44336;
+            color: white;
+            border-color: #c62828;
+        }
+
+        .option-btn.disabled {
+            background: #e0e0e0;
+            color: #999;
+            border-color: #ccc;
+        }
+
+        .option-label {
+            margin-right: 15px;
+        }
+
+        .option-icon {
+            position: absolute;
+            right: 20px;
+            font-size: 1.5rem;
+        }
+
+        .result-section {
+            text-align: center;
+        }
+
+        .result-title {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .result-score {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #006233;
+            margin-bottom: 15px;
+        }
+
+        .result-message {
+            font-size: 1.5rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .restart-btn {
+            background: linear-gradient(135deg, #006233, #C1272D);
+            color: white;
+            font-size: 1.3rem;
+            font-weight: bold;
+            padding: 20px 40px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .restart-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .question-text {
+                font-size: 1.3rem;
+            }
+
+            .option-btn {
+                font-size: 1rem;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚽ Quiz CAN 2025 🏆</h1>
+            <p>Testez vos connaissances sur les joueurs participants</p>
+        </div>
+
+        <div id="quizSection">
+            <div class="progress-section">
+                <div class="progress-info">
+                    <span class="question-number" id="questionNumber">Question 1 sur 8</span>
+                    <span class="score" id="scoreDisplay">Score: 0</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <img id="questionImage" class="question-image" src="" alt="Image de la question">
+            <h2 class="question-text" id="questionText"></h2>
+
+            <div class="options" id="optionsContainer"></div>
+        </div>
+
+        <div id="resultSection" class="result-section hidden">
+            <h2 class="result-title">🏆 Quiz terminé !</h2>
+            <div class="result-score" id="finalScore"></div>
+            <p class="result-message" id="resultMessage"></p>
+            <button class="restart-btn" onclick="restartQuiz()">Recommencer 🔄</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "Qui est le capitaine de l'équipe nationale marocaine à la CAN 2025 ?",
+                options: ["Romain Saïss", "Achraf Hakimi", "Yassine Bounou", "Hakim Ziyech"],
+                correctAnswer: 0,
+                image: "https://placehold.co/800x300/006233/FFFFFF?text=Equipe+Marocaine"
+            },
+            {
+                question: "Quel joueur marocain joue au Paris Saint-Germain ?",
+                options: ["Sofyan Amrabat", "Achraf Hakimi", "Noussair Mazraoui", "Azzedine Ounahi"],
+                correctAnswer: 1,
+                image: "https://placehold.co/800x300/004170/FFFFFF?text=PSG"
+            },
+            {
+                question: "Qui est le gardien titulaire de l'équipe nationale égyptienne ?",
+                options: ["Mohamed El Shenawy", "Mohamed Sobhi", "Mohamed Abou Gabal", "Ahmed El Shenawy"],
+                correctAnswer: 0,
+                image: "https://placehold.co/800x300/FF0000/FFFFFF?text=Equipe+Egyptienne"
+            },
+            {
+                question: "Quel joueur sénégalais a remporté le prix du meilleur joueur africain ?",
+                options: ["Idrissa Gueye", "Sadio Mané", "Kalidou Koulibaly", "Ismaïla Sarr"],
+                correctAnswer: 1,
+                image: "https://placehold.co/800x300/00853F/FFFFFF?text=Senegal"
+            },
+            {
+                question: "Qui est l'entraîneur de l'équipe nationale marocaine ?",
+                options: ["Walid Regragui", "Hassan Ammouta", "Badou Zaki", "Hervé Renard"],
+                correctAnswer: 0,
+                image: "https://placehold.co/800x300/C1272D/FFFFFF?text=Entraineur"
+            },
+            {
+                question: "Quel joueur nigérian joue à Naples en Italie ?",
+                options: ["Ahmed Musa", "Victor Osimhen", "Wilfred Ndidi", "Alex Iwobi"],
+                correctAnswer: 1,
+                image: "https://placehold.co/800x300/008751/FFFFFF?text=Nigeria"
+            },
+            {
+                question: "Qui est le meilleur buteur historique de l'équipe nationale algérienne ?",
+                options: ["Riyad Mahrez", "Islam Slimani", "Baghdad Bounedjah", "Abdelmalek Ziaya"],
+                correctAnswer: 0,
+                image: "https://placehold.co/800x300/006233/FFFFFF?text=Algerie"
+            },
+            {
+                question: "Quel joueur ivoirien joue à Manchester City ?",
+                options: ["Sébastien Haller", "Nicolas Pépé", "Franck Kessié", "Aucun"],
+                correctAnswer: 3,
+                image: "https://placehold.co/800x300/F77F00/FFFFFF?text=Cote+Ivoire"
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        function loadQuestion() {
+            const question = questions[currentQuestion];
+            
+            document.getElementById('questionNumber').textContent = `Question ${currentQuestion + 1} sur ${questions.length}`;
+            document.getElementById('scoreDisplay').textContent = `Score: ${score}`;
+            document.getElementById('questionText').textContent = question.question;
+            document.getElementById('questionImage').src = question.image;
+            
+            const progressPercent = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = progressPercent + '%';
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'option-btn';
+                button.innerHTML = `<span class="option-label">${String.fromCharCode(65 + index)}.</span> ${option}`;
+                button.onclick = () => selectAnswer(index);
+                optionsContainer.appendChild(button);
+            });
+            
+            answered = false;
+        }
+
+        function selectAnswer(selectedIndex) {
+            if (answered) return;
+            
+            answered = true;
+            const question = questions[currentQuestion];
+            const buttons = document.querySelectorAll('.option-btn');
+            
+            buttons.forEach((button, index) => {
+                button.disabled = true;
+                
+                if (index === question.correctAnswer) {
+                    button.classList.add('correct');
+                    button.innerHTML += '<span class="option-icon">✓</span>';
+                } else if (index === selectedIndex) {
+                    button.classList.add('wrong');
+                    button.innerHTML += '<span class="option-icon">✗</span>';
+                } else {
+                    button.classList.add('disabled');
+                }
+            });
+            
+            if (selectedIndex === question.correctAnswer) {
+                score++;
+                document.getElementById('scoreDisplay').textContent = `Score: ${score}`;
+            }
+            
+            setTimeout(() => {
+                currentQuestion++;
+                if (currentQuestion < questions.length) {
+                    loadQuestion();
+                } else {
+                    showResults();
+                }
+            }, 1500);
+        }
+
+        function showResults() {
+            document.getElementById('quizSection').classList.add('hidden');
+            document.getElementById('resultSection').classList.remove('hidden');
+            
+            document.getElementById('finalScore').textContent =` ${score} / ${questions.length}`;
+            
+            let message = '';
+            if (score === questions.length) {
+                message = 'Excellent ! Vous êtes un expert du football africain ! 🌟';
+            } else if (score >= questions.length * 0.7) {
+                message = 'Très bien ! Excellente connaissance ! 👏';
+            } else if (score >= questions.length * 0.5) {
+                message = 'Bien ! Mais vous pouvez vous améliorer ! 💪';
+            } else {
+                message = 'Réessayez encore ! 📚';
+            }
+            
+            document.getElementById('resultMessage').textContent = message;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            answered = false;
+            
+            document.getElementById('quizSection').classList.remove('hidden');
+            document.getElementById('resultSection').classList.add('hidden');
+            
+            loadQuestion();
+        }
+
+        // Charger la première question au démarrage
+        loadQuestion();
+    </script>
+</body>
+</html>
